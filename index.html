@@ -52,7 +52,7 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#101318ee;border-top:1p
 <div class="row"><div><div class="small">CURRENT TRAINING CYCLE</div><h1 id="dayTitle">Week 1 · Heavy day</h1><div class="muted" id="daySubtitle">8 reps · 2 working sets</div></div><span class="pill" id="cyclePill">Cycle 1</span></div><div class="grid" style="margin:18px 0"><div class="stat"><span class="small">WEEK</span><strong id="weekStat">1 / 5</strong></div><div class="stat"><span class="small">DAY</span><strong id="dayStat">1 / 3</strong></div><div class="stat"><span class="small">REPS</span><strong id="repStat">8</strong></div></div>
 <div class="row"><div class="small">WORKOUT COMPLETION</div><strong id="completionText">0 / 28 sets</strong></div><div class="progress"><div id="progressBar"></div></div><div id="nextUp" class="next-up" aria-live="polite"><span class="next-icon">→</span><div><strong>Next up</strong><div class="small">Your next set will appear here.</div></div></div>
 <div class="row" style="margin-top:18px"><button class="secondary" id="prevBtn">← Previous</button><button id="nextBtn">Next workout →</button></div>
-<div id="exerciseList"></div><div id="workoutReview" class="review-summary hidden" aria-live="polite"></div>
+<div id="exerciseList"></div><div style="text-align:center;margin:10px 0 18px"><button type="button" class="secondary hidden" id="reviewProgressInline" style="font-size:12px;padding:8px 12px">Review partial workout</button></div><div id="workoutReview" class="review-summary hidden" aria-live="polite"></div>
 </section>
 <section id="history" class="hidden"><h1>Workout history</h1><p class="muted">Completed workouts and cycle progression are saved on this device.</p><button class="secondary" id="exportHistoryCsv" style="margin:8px 0 12px">Export history as CSV</button><div class="card" id="strengthGraphs"><div class="row"><div><h2>Strength progress</h2><div class="small">Working weights from saved Heavy-day workouts</div></div><span class="pill" id="graphWorkoutCount">0 records</span></div><div id="strengthGraphList" class="small muted" style="margin-top:12px">Complete and save Heavy-day workouts to build your graphs.</div></div><div id="historyList" class="card"></div></section>
 <section id="settings" class="hidden"><h1>Settings</h1><p class="muted">Edit starting heavy-day working weights and available plates.</p>
@@ -315,7 +315,12 @@ function render(){
   document.getElementById("prevBtn").disabled=state.week===1&&state.day===1;
   document.getElementById("nextBtn").disabled=false;
   document.getElementById("nextBtn").textContent=(state.week===5&&state.day===3)?"Start next cycle →":"Next workout →";
-  document.getElementById("completeBtn").textContent=done===EXERCISES.length*4?"Review completed workout":"Review workout progress";
+  const allDone=done===total;
+  document.getElementById("footer").classList.toggle("hidden",!allDone);
+  document.getElementById("completeBtn").textContent="Review completed workout";
+  const partialReview=document.getElementById("reviewProgressInline");
+  partialReview.classList.toggle("hidden",done===0||allDone);
+  partialReview.onclick=openWorkoutReview;
   renderHistory();
 }
 function workoutSnapshot(){
