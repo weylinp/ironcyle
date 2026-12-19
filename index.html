@@ -42,7 +42,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}.field{d
 </nav>
 <section id="overview">
 <div class="card" style="padding:22px"><div class="small" style="color:var(--accent);font-weight:800;letter-spacing:.08em">THE IRONCYCLE TRAINING GUIDE</div><h1 style="font-size:30px;margin:8px 0">All Pro’s Simple Beginner Routine</h1><p class="muted">A 3-day-per-week full-body barbell program built around the same seven lifts every session, using a Heavy/Medium/Light wave and 5-week rep-progression cycles instead of adding weight every workout.</p><p>Lift on non-consecutive days (for example, Monday / Wednesday / Friday). Perform two working sets of each exercise. IronCycle tracks your workouts and progression across cycles.</p><button id="startTracking" style="margin-top:8px">Start tracking →</button></div>
-<div class="card" id="trainingLevelCard"><div class="row"><div><div class="small">STRENGTH STANDARD</div><h2 style="margin:4px 0">Training experience</h2></div><span class="pill" id="levelBadge">Body weight needed</span></div><div class="row" style="align-items:flex-end;margin-top:8px"><div><div class="small">CURRENT LEVEL</div><div id="trainingLevel" style="font-size:27px;font-weight:850;color:var(--accent)">Beginner</div></div><div style="text-align:right"><div class="small">CLOSEST MILESTONE</div><strong id="milestoneProgress">—</strong></div></div><div class="progress" style="height:14px"><div id="levelProgressBar"></div></div><div class="small" id="levelDetail">Enter your body weight in Settings to calculate your estimated one-rep max standards.</div><div class="grid" style="margin-top:14px"><div class="stat"><span class="small">SQUAT EST. 1RM</span><strong id="squatE1rm">—</strong><span class="small" id="squatStandard">2× body weight</span></div><div class="stat"><span class="small">BENCH EST. 1RM</span><strong id="benchE1rm">—</strong><span class="small" id="benchStandard">1.5× body weight</span></div></div><p class="small" style="margin:12px 0 0">Estimated 1RM uses the Epley formula: working weight × (1 + reps ÷ 30). This is a training estimate, not a tested max.</p></div>
+<div class="card" id="overviewStrengthInputs"><h2>Your measurements &amp; maxes</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><div><label for="overviewBodyWeight">Body weight (lb)</label><input id="overviewBodyWeight" type="number" min="1" step="0.1" placeholder="Body weight" style="width:100%"></div><div><label for="manualSquat1rm">Squat manual 1RM (optional)</label><input id="manualSquat1rm" type="number" min="1" step="0.5" placeholder="Tested max" style="width:100%"></div><div><label for="manualBench1rm">Bench manual 1RM (optional)</label><input id="manualBench1rm" type="number" min="1" step="0.5" placeholder="Tested max" style="width:100%"></div></div><div class="small" style="margin-top:8px">Enter a tested one-rep max if you know it. Leave blank to use the formula estimate for the training standard.</div></div><div class="card" id="trainingLevelCard"><div class="row"><div><div class="small">STRENGTH STANDARD</div><h2 style="margin:4px 0">Training experience</h2></div><span class="pill" id="levelBadge">Body weight needed</span></div><div class="row" style="align-items:flex-end;margin-top:8px"><div><div class="small">CURRENT LEVEL</div><div id="trainingLevel" style="font-size:27px;font-weight:850;color:var(--accent)">Beginner</div></div><div style="text-align:right"><div class="small">CLOSEST MILESTONE</div><strong id="milestoneProgress">—</strong></div></div><div class="progress" style="height:14px"><div id="levelProgressBar"></div></div><div class="small" id="levelDetail">Enter your body weight in Settings to calculate your estimated one-rep max standards.</div><div class="grid" style="margin-top:14px"><div class="stat"><span class="small">SQUAT ESTIMATED 1RM</span><strong id="squatE1rm">—</strong><span class="small" id="squatStandard">Epley formula</span><div class="small" id="squatManualDisplay">Manual 1RM: not entered</div></div><div class="stat"><span class="small">BENCH ESTIMATED 1RM</span><strong id="benchE1rm">—</strong><span class="small" id="benchStandard">Epley formula</span><div class="small" id="benchManualDisplay">Manual 1RM: not entered</div></div></div><p class="small" style="margin:12px 0 0">Estimated 1RM uses the Epley formula: working weight × (1 + reps ÷ 30). Manual 1RMs are shown separately and are used for the strength-standard meter when entered.</p></div>
 <div class="card" id="strengthGraphs"><div class="row"><div><h2>Strength progress</h2><div class="small">Working weights from saved Heavy-day workouts</div></div><span class="pill" id="graphWorkoutCount">0 records</span></div><div id="strengthGraphList" class="small muted" style="margin-top:12px">Complete and save Heavy-day workouts to build your graphs.</div></div>\n<div class="card"><h2>The 7 core lifts (in order)</h2><ol style="padding-left:22px;line-height:1.9"><li>Squats (barbell preferred)</li><li>Bench presses</li><li>Bent-over rows</li><li>Overhead barbell presses</li><li>Stiff-legged deadlifts</li><li>Barbell curls</li><li>Calf raises</li></ol><p class="small">Optional: Some versions include 1–2 working sets of incline dumbbell hammer press, only if it does not interfere with overhead press recovery.</p></div>
 <div class="card"><h2>Weekly load split</h2><div class="grid"><div class="stat"><span class="small">DAY 1 · HEAVY</span><strong>100%</strong><span class="small">of working weight</span></div><div class="stat"><span class="small">DAY 2 · MEDIUM</span><strong>90%</strong><span class="small">of heavy</span></div><div class="stat"><span class="small">DAY 3 · LIGHT</span><strong>80%</strong><span class="small">of heavy</span></div></div><p class="muted" style="margin-top:12px">Use non-consecutive training days and repeat the same seven lifts each session.</p></div>
 <div class="card"><h2>5-week rep progression</h2><div class="grid"><div class="stat"><span class="small">WEEK 1</span><strong>2 × 8</strong></div><div class="stat"><span class="small">WEEK 2</span><strong>2 × 9</strong></div><div class="stat"><span class="small">WEEK 3</span><strong>2 × 10</strong></div><div class="stat"><span class="small">WEEK 4</span><strong>2 × 11</strong></div><div class="stat"><span class="small">WEEK 5 · TEST</span><strong>2 × 12</strong></div></div><p class="muted" style="margin-top:12px">At least a couple of days before Week 1, test an approximate 10-rep max for each lift using good form and stopping near failure. Use those results to set starting working weights.</p><p>At the Week 5 Heavy workout, each lift that completes both 12-rep working sets earns a 10% increase for the next cycle. If either working set is missed, that lift keeps the same weight. Progression is tracked independently for each lift.</p></div>
@@ -68,7 +68,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}.field{d
 <footer id="footer" class="hidden"><button id="completeBtn">Complete workout and save</button></footer>
 <script>
 const EXERCISES=["Squat","Bench press","Bent-over row","Overhead press","Stiff-legged deadlift","Barbell curls","Calf raises"];
-const DEFAULT={weights:[135,135,70,70,135,68,90],plates:[2.5,5,10,25,35,45],week:1,day:1,cycle:1,history:[],checks:{},cyclePassed:false,pendingWeights:null,restTimer:null,equipmentByWorkout:{},bodyWeight:null};
+const DEFAULT={weights:[135,135,70,70,135,68,90],plates:[2.5,5,10,25,35,45],week:1,day:1,cycle:1,history:[],checks:{},cyclePassed:false,pendingWeights:null,restTimer:null,equipmentByWorkout:{},bodyWeight:null,manual1rm:{squat:null,bench:null}};
 let state=load();
 function load(){try{const saved=JSON.parse(localStorage.getItem("ironcyle-state")||"{}");return {...DEFAULT,...saved,weights:[...(saved.weights||[]),...DEFAULT.weights].slice(0,EXERCISES.length)}}catch{return structuredClone(DEFAULT)}}
 function save(){localStorage.setItem("ironcyle-state",JSON.stringify(state))}
@@ -205,21 +205,26 @@ function renderTrainingOverview(){
   const bw=Number(state.bodyWeight)||0;
   const squat=latestHeavyLift(0),bench=latestHeavyLift(1);
   const squatMax=estimatedOneRepMax(squat.weight,squat.reps),benchMax=estimatedOneRepMax(bench.weight,bench.reps);
+  const manual=state.manual1rm||{squat:null,bench:null};
+  const squatStandardMax=Number(manual.squat)>0?Number(manual.squat):squatMax;
+  const benchStandardMax=Number(manual.bench)>0?Number(manual.bench):benchMax;
   const squatGoal=bw*2,benchGoal=bw*1.5;
-  document.getElementById("squatE1rm").textContent=bw?Math.round(squatMax)+" lb":"—";
-  document.getElementById("benchE1rm").textContent=bw?Math.round(benchMax)+" lb":"—";
-  document.getElementById("squatStandard").textContent=bw?Math.round(squatGoal)+" lb target":"2× body weight";
-  document.getElementById("benchStandard").textContent=bw?Math.round(benchGoal)+" lb target":"1.5× body weight";
+  document.getElementById("squatE1rm").textContent=Math.round(squatMax)+" lb";
+  document.getElementById("benchE1rm").textContent=Math.round(benchMax)+" lb";
+  document.getElementById("squatStandard").textContent="From "+squat.weight+" lb × "+squat.reps+" reps";
+  document.getElementById("benchStandard").textContent="From "+bench.weight+" lb × "+bench.reps+" reps";
+  document.getElementById("squatManualDisplay").textContent="Manual 1RM: "+(Number(manual.squat)>0?Number(manual.squat)+" lb":"not entered");
+  document.getElementById("benchManualDisplay").textContent="Manual 1RM: "+(Number(manual.bench)>0?Number(manual.bench)+" lb":"not entered");
   const badge=document.getElementById("levelBadge"),level=document.getElementById("trainingLevel"),progress=document.getElementById("milestoneProgress"),bar=document.getElementById("levelProgressBar"),detail=document.getElementById("levelDetail");
   if(!bw){badge.textContent="Body weight needed";level.textContent="Beginner";progress.textContent="—";bar.style.width="0%";detail.textContent="Enter your body weight in Settings to calculate your estimated one-rep max standards.";}
   else{
-    const sp=squatMax/squatGoal,bp=benchMax/benchGoal,best=Math.max(sp,bp),closest=sp>=bp?"Squat":"Bench press",pct=Math.min(100,best*100);
+    const sp=squatStandardMax/squatGoal,bp=benchStandardMax/benchGoal,best=Math.max(sp,bp),closest=sp>=bp?"Squat":"Bench press",pct=Math.min(100,best*100);
     const reached=best>=1;
     badge.textContent=reached?"Milestone reached":"In progress";
     level.textContent=reached?"Beyond beginner":"Beginner";
     progress.textContent=Math.round(pct)+"%";
     bar.style.width=pct+"%";
-    detail.textContent=reached?closest+" estimated 1RM has reached its beginner strength standard.":"Closest milestone: "+closest+" — "+Math.round(pct)+"% of the required estimated 1RM.";
+    detail.textContent=reached?closest+" "+(closest==="Squat"?(Number(manual.squat)>0?"manual":"estimated"):(Number(manual.bench)>0?"manual":"estimated"))+" 1RM has reached its beginner strength standard.":"Closest milestone: "+closest+" — "+Math.round(pct)+"% of the required 1RM standard.";
   }
   const heavyRecords=state.history.filter(r=>r.day===1&&(r.exercises||[]).length).sort((a,b)=>new Date(a.date)-new Date(b.date));
   document.getElementById("graphWorkoutCount").textContent=heavyRecords.length+" Heavy-day records";
@@ -237,6 +242,7 @@ function renderTrainingOverview(){
   });
 }
 function render(){
+  renderTrainingOverview();
   document.getElementById("dayTitle").textContent=`Week ${state.week} · ${["Heavy","Medium","Light"][state.day-1]} day`;
   document.getElementById("daySubtitle").textContent=`${reps()} reps · 2 working sets · 2 warmup sets`;
   document.getElementById("weekStat").textContent=`${state.week} / 5`;
@@ -346,6 +352,7 @@ function renderCalculator(){
 }
 
 function renderSettings(){
+  document.getElementById("bodyWeightInput").value=state.bodyWeight||"";
   const w=document.getElementById("weightSettings");w.innerHTML="";
   EXERCISES.forEach((n,i)=>{const d=document.createElement("div");d.className="exercise-settings";d.innerHTML=`<span>${n}</span><input type="number" min="45" step="0.5" value="${state.weights[i]}" data-index="${i}">`;w.appendChild(d)});
   const p=document.getElementById("plateSettings");p.innerHTML="";
@@ -358,6 +365,11 @@ document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{doc
 document.getElementById("copyBtcAddress").addEventListener("click",async()=>{const address=document.getElementById("btcDonationAddress").textContent.trim();const status=document.getElementById("btcCopyStatus");try{await navigator.clipboard.writeText(address);status.textContent="Address copied.";}catch{status.textContent="Copy unavailable. Select and copy the address above.";}});
 document.getElementById("calcTarget").addEventListener("input",renderCalculator);
 document.getElementById("prevBtn").onclick=()=>move(-1);document.getElementById("nextBtn").onclick=()=>move(1);document.getElementById("completeBtn").onclick=completeWorkout;
+document.getElementById("overviewBodyWeight").value=state.bodyWeight||"";
+document.getElementById("manualSquat1rm").value=state.manual1rm&&state.manual1rm.squat||"";
+document.getElementById("manualBench1rm").value=state.manual1rm&&state.manual1rm.bench||"";
+function saveOverviewStrengthInputs(){const bw=Number(document.getElementById("overviewBodyWeight").value),sq=Number(document.getElementById("manualSquat1rm").value),bp=Number(document.getElementById("manualBench1rm").value);state.bodyWeight=bw>0?bw:null;state.manual1rm={squat:sq>0?sq:null,bench:bp>0?bp:null};save();document.getElementById("bodyWeightInput").value=state.bodyWeight||"";renderTrainingOverview();}
+["overviewBodyWeight","manualSquat1rm","manualBench1rm"].forEach(id=>document.getElementById(id).addEventListener("change",saveOverviewStrengthInputs));
 document.getElementById("saveSettings").onclick=()=>{const inputs=[...document.querySelectorAll("#weightSettings input")];const values=inputs.map(x=>Number(x.value));if(values.some(x=>!Number.isFinite(x)||x<45)){document.getElementById("settingsMessage").textContent="Enter valid weights of at least 45 lb.";return}state.weights=values;const bw=Number(document.getElementById("bodyWeightInput").value);state.bodyWeight=bw>0?bw:null;state.plates=[...document.querySelectorAll("#plateSettings input:checked")].map(x=>Number(x.value));if(!state.plates.length){document.getElementById("settingsMessage").textContent="Select at least one plate size.";return}save();render();document.getElementById("settingsMessage").textContent="Settings saved."};
 document.getElementById("resetProgress").onclick=()=>{if(confirm("Reset cycle, workout position, history, and completed sets? Your settings will be kept.")){state.week=1;state.day=1;state.cycle=1;state.history=[];state.checks={};state.cyclePassed=false;state.pendingWeights=null;state.restTimer=null;save();render();document.getElementById("settingsMessage").textContent="Progress reset."}};
 render();
