@@ -38,9 +38,17 @@ label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}.field{d
 <header><div class="brand">IRON<span>CYCLE</span></div><div style="display:flex;align-items:center;gap:12px"><a href="#suggestions" id="suggestionsLink" style="font-size:12px;color:var(--accent);text-decoration:none;white-space:nowrap">Suggestions</a><a href="#supportIronCycle" id="supportLink" style="font-size:12px;color:var(--accent);text-decoration:none;white-space:nowrap">Support IronCycle</a><span class="pill">45 lb bar · Local save</span></div></header>
 <main>
 <nav class="tabs" aria-label="Sections">
-<button class="tab active" data-tab="workout">Workout</button><button class="tab" data-tab="calculator">Plate calculator</button><button class="tab" data-tab="history">History</button><button class="tab" data-tab="settings">Settings</button>
+<button class="tab active" data-tab="overview">Overview</button><button class="tab" data-tab="workout">Workout</button><button class="tab" data-tab="calculator">Plate calculator</button><button class="tab" data-tab="history">History</button><button class="tab" data-tab="settings">Settings</button>
 </nav>
-<section id="workout">
+<section id="overview">
+<div class="card" style="padding:22px"><div class="small" style="color:var(--accent);font-weight:800;letter-spacing:.08em">THE IRONCYCLE TRAINING GUIDE</div><h1 style="font-size:30px;margin:8px 0">All Pro’s Simple Beginner Routine</h1><p class="muted">A 3-day-per-week full-body barbell program built around the same seven lifts every session, using a Heavy/Medium/Light wave and 5-week rep-progression cycles instead of adding weight every workout.</p><p>Lift on non-consecutive days (for example, Monday / Wednesday / Friday). Perform two working sets of each exercise. IronCycle tracks your workouts and progression across cycles.</p><button id="startTracking" style="margin-top:8px">Start tracking →</button></div>
+<div class="card"><h2>The 7 core lifts (in order)</h2><ol style="padding-left:22px;line-height:1.9"><li>Squats (barbell preferred)</li><li>Bench presses</li><li>Bent-over rows</li><li>Overhead barbell presses</li><li>Stiff-legged deadlifts</li><li>Barbell curls</li><li>Calf raises</li></ol><p class="small">Optional: Some versions include 1–2 working sets of incline dumbbell hammer press, only if it does not interfere with overhead press recovery.</p></div>
+<div class="card"><h2>Weekly load split</h2><div class="grid"><div class="stat"><span class="small">DAY 1 · HEAVY</span><strong>100%</strong><span class="small">of working weight</span></div><div class="stat"><span class="small">DAY 2 · MEDIUM</span><strong>90%</strong><span class="small">of heavy</span></div><div class="stat"><span class="small">DAY 3 · LIGHT</span><strong>80%</strong><span class="small">of heavy</span></div></div><p class="muted" style="margin-top:12px">Use non-consecutive training days and repeat the same seven lifts each session.</p></div>
+<div class="card"><h2>5-week rep progression</h2><div class="grid"><div class="stat"><span class="small">WEEK 1</span><strong>2 × 8</strong></div><div class="stat"><span class="small">WEEK 2</span><strong>2 × 9</strong></div><div class="stat"><span class="small">WEEK 3</span><strong>2 × 10</strong></div><div class="stat"><span class="small">WEEK 4</span><strong>2 × 11</strong></div><div class="stat"><span class="small">WEEK 5 · TEST</span><strong>2 × 12</strong></div></div><p class="muted" style="margin-top:12px">At least a couple of days before Week 1, test an approximate 10-rep max for each lift using good form and stopping near failure. Use those results to set starting working weights.</p><p>At the Week 5 Heavy workout, each lift that completes both 12-rep working sets earns a 10% increase for the next cycle. If either working set is missed, that lift keeps the same weight. Progression is tracked independently for each lift.</p></div>
+<div class="card"><h2>Warm-ups, rest, and execution</h2><ul style="padding-left:20px;line-height:1.7"><li>Keep two warm-up sets for every lift: one at ¼ of working weight and one at ½ of working weight. Warm-up reps match the day’s target reps.</li><li>Warm-up rests: roughly 30–60 seconds.</li><li>Working-set rests: roughly 1–1.5 minutes; take a little longer on heavy compound lifts if needed to keep form crisp.</li><li>Early weeks may feel conservative while you groove technique. Add extra cardio or abs on off days or after lifting once accustomed to the volume.</li></ul></div>
+<div class="card"><h2>Recovery and safety</h2><p>General muscle fatigue and mild soreness can be normal early on, especially with squats and stiff-legged deadlifts. Stop and adjust load or stance if you feel sharp joint pinches, lower-back rounding, or radiating nerve symptoms.</p></div>
+</section>
+<section id="workout" class="hidden">
 <div class="row"><div><div class="small">CURRENT TRAINING CYCLE</div><h1 id="dayTitle">Week 1 · Heavy day</h1><div class="muted" id="daySubtitle">8 reps · 2 working sets</div></div><span class="pill" id="cyclePill">Cycle 1</span></div><div class="grid" style="margin:18px 0"><div class="stat"><span class="small">WEEK</span><strong id="weekStat">1 / 5</strong></div><div class="stat"><span class="small">DAY</span><strong id="dayStat">1 / 3</strong></div><div class="stat"><span class="small">REPS</span><strong id="repStat">8</strong></div></div>
 <div class="row"><div class="small">WORKOUT COMPLETION</div><strong id="completionText">0 / 24 sets</strong></div><div class="progress"><div id="progressBar"></div></div>
 <div id="exerciseList"></div>
@@ -52,16 +60,16 @@ label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}.field{d
 <div class="notice" id="roundingNotice">Weights are rounded to the closest achievable bar load using your plate inventory. The displayed total is the actual loaded weight.</div>
 <div class="row" style="margin-top:18px"><button class="secondary" id="prevBtn">← Previous</button><button id="nextBtn">Next workout →</button></div>
 </section>
-<section id="calculator" class="hidden"><h1>Plate calculator</h1><p class="muted">Enter a target total weight. IronCycle includes the 45 lb bar and chooses the closest load using the fewest plates per side.</p><div class="card"><label for="calcTarget">Target total weight (lb)</label><input id="calcTarget" class="calc-input" type="number" min="45" step="0.5" value="135"><div class="row" style="margin-top:14px;align-items:flex-end"><div><div class="small">ACTUAL LOADED WEIGHT</div><div class="weight" id="calcActual">135 lb</div><div class="small" id="calcDifference">Exact match</div></div><div style="text-align:right"><div class="small">PLATES PER SIDE</div><strong id="calcPlateText">1 × 45 lb</strong></div></div><div class="bar-visual"><div class="small" style="text-align:center;margin-bottom:8px">BARBELL SIDE VIEW · MATCHING PLATES ON BOTH SIDES</div><div class="barbell"><div class="sleeve" id="leftSleeve"></div><div class="disc-stack" id="leftDiscs"></div><div class="shaft"></div><div class="disc-stack" id="rightDiscs"></div><div class="sleeve" id="rightSleeve"></div></div><div class="side-caption">Plate order shown from the bar collar outward</div><div class="plate-legend" id="plateLegend"></div></div><div class="small" id="calcExplanation">45 lb bar + plates</div></div><div class="card"><h2>Starting working weights</h2><div id="weightSettings"></div><div class="small" style="margin-top:10px">These are cycle 1 heavy-day targets. Day 2 is 90% of heavy; day 3 is 90% of day 2.</div></div>
+<section id="calculator" class="hidden"><h1>Plate calculator</h1><p class="muted">Enter a target total weight. IronCycle includes the 45 lb bar and chooses the closest load using the fewest plates per side.</p><div class="card"><label for="calcTarget">Target total weight (lb)</label><input id="calcTarget" class="calc-input" type="number" min="45" step="0.5" value="135"><div class="row" style="margin-top:14px;align-items:flex-end"><div><div class="small">ACTUAL LOADED WEIGHT</div><div class="weight" id="calcActual">135 lb</div><div class="small" id="calcDifference">Exact match</div></div><div style="text-align:right"><div class="small">PLATES PER SIDE</div><strong id="calcPlateText">1 × 45 lb</strong></div></div><div class="bar-visual"><div class="small" style="text-align:center;margin-bottom:8px">BARBELL SIDE VIEW · MATCHING PLATES ON BOTH SIDES</div><div class="barbell"><div class="sleeve" id="leftSleeve"></div><div class="disc-stack" id="leftDiscs"></div><div class="shaft"></div><div class="disc-stack" id="rightDiscs"></div><div class="sleeve" id="rightSleeve"></div></div><div class="side-caption">Plate order shown from the bar collar outward</div><div class="plate-legend" id="plateLegend"></div></div><div class="small" id="calcExplanation">45 lb bar + plates</div></div><div class="card"><h2>Starting working weights</h2><div id="weightSettings"></div><div class="small" style="margin-top:10px">These are cycle 1 heavy-day targets. Day 2 is 90% of heavy; day 3 is 80% of heavy.</div></div>
 <div class="card"><h2>Plate inventory (per side)</h2><div id="plateSettings" class="field" style="flex-wrap:wrap"></div><div class="small" style="margin-top:10px">The bar is fixed at 45 lb. Plates are assumed to be available in matching pairs.</div></div>
-<div class="card"><h2>Program rules</h2><div class="small">5 weeks · 3 days/week · 2 warmups + 2 working sets per exercise. Warmups are 25%, then 50% of the day's working target. Warmup reps match working reps. Week reps: 8, 9, 10, 11, 12. Passing week 5 heavy day (both working sets completed for every exercise) increases all six heavy-day baselines by 10% for the next cycle.</div></div><button id="saveSettings">Save settings</button> <button class="secondary" id="resetProgress">Reset workout progress</button><div id="settingsMessage" class="small" style="margin-top:10px"></div></section>
+<div class="card"><h2>Program rules</h2><div class="small">5 weeks · 3 days/week · 2 warmups + 2 working sets per exercise. Warmups are 25%, then 50% of the day's working target. Warmup reps match working reps. Week reps: 8, 9, 10, 11, 12. On week 5 Heavy day, each lift that completes both 12-rep working sets increases its own baseline by 10% next cycle. A lift that misses either set keeps its current weight.</div></div><button id="saveSettings">Save settings</button> <button class="secondary" id="resetProgress">Reset workout progress</button><div id="settingsMessage" class="small" style="margin-top:10px"></div></section>
 </main>
 <footer id="footer"><button id="completeBtn">Complete workout and save</button></footer>
 <script>
-const EXERCISES=["Squat","Bench press","Bent-over row","Overhead press","Stiff-legged deadlift","Curls"];
-const DEFAULT={weights:[135,135,70,70,135,68],plates:[2.5,5,10,25,35,45],week:1,day:1,cycle:1,history:[],checks:{},cyclePassed:false,pendingWeights:null,restTimer:null,equipmentByWorkout:{}};
+const EXERCISES=["Squat","Bench press","Bent-over row","Overhead press","Stiff-legged deadlift","Barbell curls","Calf raises"];
+const DEFAULT={weights:[135,135,70,70,135,68,90],plates:[2.5,5,10,25,35,45],week:1,day:1,cycle:1,history:[],checks:{},cyclePassed:false,pendingWeights:null,restTimer:null,equipmentByWorkout:{}};
 let state=load();
-function load(){try{return {...DEFAULT,...JSON.parse(localStorage.getItem("ironcyle-state")||"{}")}}catch{return structuredClone(DEFAULT)}}
+function load(){try{const saved=JSON.parse(localStorage.getItem("ironcyle-state")||"{}");return {...DEFAULT,...saved,weights:[...DEFAULT.weights,...(saved.weights||[])].slice(0,EXERCISES.length)}}catch{return structuredClone(DEFAULT)}}
 function save(){localStorage.setItem("ironcyle-state",JSON.stringify(state))}
 function key(){return `${state.cycle}-${state.week}-${state.day}`}
 function equipment(i){
@@ -74,7 +82,7 @@ function setEquipment(i,mode){
   if(typeof saved==="string"){
     const previous=saved;
     state.equipmentByWorkout[key()]={};
-    for(let exerciseIndex=0;exerciseIndex<6;exerciseIndex++)state.equipmentByWorkout[key()][exerciseIndex]=previous;
+    for(let exerciseIndex=0;exerciseIndex<EXERCISES.length;exerciseIndex++)state.equipmentByWorkout[key()][exerciseIndex]=previous;
   }
   if(!state.equipmentByWorkout[key()]||typeof state.equipmentByWorkout[key()]!=="object")state.equipmentByWorkout[key()]={};
   state.equipmentByWorkout[key()][i]=mode;
@@ -113,7 +121,7 @@ function achievable(target){
 }
 function targetFor(i){
   const heavy=state.weights[i];
-  return heavy*Math.pow(.9,state.day-1);
+  return heavy*[1,.9,.8][state.day-1];
 }
 function loadInfo(target){
   const result=achievable(target);
@@ -187,7 +195,7 @@ function render(){
   document.getElementById("dayStat").textContent=`${state.day} / 3`;
   document.getElementById("repStat").textContent=reps();
   document.getElementById("cyclePill").textContent=`Cycle ${state.cycle}`;
-  let done=0,total=24;for(let i=0;i<6;i++)for(let s=0;s<4;s++)if(isChecked(i,s))done++;
+  let done=0,total=EXERCISES.length*4;for(let i=0;i<EXERCISES.length;i++)for(let s=0;s<4;s++)if(isChecked(i,s))done++;
   document.getElementById("completionText").textContent=`${done} / ${total} sets`;
   document.getElementById("progressBar").style.width=(done/total*100)+"%";
   const list=document.getElementById("exerciseList");list.innerHTML="";
@@ -236,24 +244,24 @@ function render(){
   document.getElementById("prevBtn").disabled=state.week===1&&state.day===1;
   document.getElementById("nextBtn").disabled=false;
   document.getElementById("nextBtn").textContent=(state.week===5&&state.day===3)?"Start next cycle →":"Next workout →";
-  document.getElementById("completeBtn").textContent=done===24?"Save completed workout":"Save workout progress";
+  document.getElementById("completeBtn").textContent=done===EXERCISES.length*4?"Save completed workout":"Save workout progress";
   renderHistory();
 }
 function workoutSnapshot(){
   return EXERCISES.map((name,i)=>({exercise:name,equipment:equipment(i),sets:setsFor(i).map((s,j)=>({set:s.name,weight:s.actual.total,target:round2(s.target),reps:reps(),completed:isChecked(i,j),unit:equipment(i)==="dumbbells"?"per hand":"total barbell load"}))}));
 }
 function saveWorkoutSnapshot(){
-  const record={cycle:state.cycle,week:state.week,day:state.day,equipment:"mixed/per exercise",reps:reps(),date:new Date().toISOString(),updatedAt:new Date().toISOString(),completedSets:EXERCISES.reduce((n,_,i)=>n+[0,1,2,3].filter(j=>isChecked(i,j)).length,0),totalSets:24,allWorkingDone:allWorkingDone(),exercises:workoutSnapshot()};
+  const record={cycle:state.cycle,week:state.week,day:state.day,equipment:"mixed/per exercise",reps:reps(),date:new Date().toISOString(),updatedAt:new Date().toISOString(),completedSets:EXERCISES.reduce((n,_,i)=>n+[0,1,2,3].filter(j=>isChecked(i,j)).length,0),totalSets:EXERCISES.length*4,allWorkingDone:allWorkingDone(),exercises:workoutSnapshot()};
   const existing=state.history.findIndex(x=>x.cycle===record.cycle&&x.week===record.week&&x.day===record.day);
   if(existing>=0)state.history[existing]={...state.history[existing],...record};else state.history.unshift(record);
 }
 function completeWorkout(){
-  let done=0;for(let i=0;i<6;i++)for(let s=0;s<4;s++)if(isChecked(i,s))done++;
+  let done=0;for(let i=0;i<EXERCISES.length;i++)for(let s=0;s<4;s++)if(isChecked(i,s))done++;
   saveWorkoutSnapshot();
   const record=state.history.find(x=>x.cycle===state.cycle&&x.week===state.week&&x.day===state.day);
-  if(state.week===5&&state.day===1&&allWorkingDone()&&!state.cyclePassed){
-    state.pendingWeights=state.weights.map(w=>round2(w*1.1));state.cyclePassed=true;
-    record.progression="Passed week 5 heavy day: next cycle baselines will increase 10%.";
+  if(state.week===5&&state.day===1&&!state.pendingWeights){
+    state.pendingWeights=state.weights.map((w,i)=>isChecked(i,2)&&isChecked(i,3)?round2(w*1.1):w);state.cyclePassed=true;
+    record.progression=EXERCISES.map((name,i)=>name+": "+(state.pendingWeights[i]>state.weights[i]?"passed — +10% next cycle":"not passed — weight stays the same")).join("; ");
   }
   save();render();alert(done===24?"Workout saved. All sets are checked.":"Workout progress saved. Check off each set as you complete it.");
 }
@@ -295,9 +303,10 @@ function renderSettings(){
   const p=document.getElementById("plateSettings");p.innerHTML="";
   [2.5,5,10,25,35,45].forEach(v=>{const l=document.createElement("label");l.style.cssText="display:flex;align-items:center;gap:5px;margin:0;color:var(--text)";l.innerHTML=`<input type="checkbox" value="${v}" ${state.plates.includes(v)?"checked":""}> ${v} lb`;p.appendChild(l)});
 }
+document.getElementById("startTracking").addEventListener("click",()=>document.querySelector('.tab[data-tab="workout"]').click());
 document.getElementById("supportLink").addEventListener("click",event=>{event.preventDefault();const settingsTab=document.querySelector('.tab[data-tab="settings"]');settingsTab.click();document.getElementById("supportIronCycle").scrollIntoView({behavior:"smooth",block:"start"});});
 document.getElementById("suggestionsLink").addEventListener("click",event=>{event.preventDefault();const settingsTab=document.querySelector('.tab[data-tab="settings"]');settingsTab.click();document.getElementById("suggestions").scrollIntoView({behavior:"smooth",block:"start"});});
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["workout","calculator","history","settings"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==b.dataset.tab));document.getElementById("footer").classList.toggle("hidden",b.dataset.tab!=="workout");if(b.dataset.tab==="settings")renderSettings();if(b.dataset.tab==="calculator")renderCalculator()}));
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["overview","workout","calculator","history","settings"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==b.dataset.tab));document.getElementById("footer").classList.add("hidden");if(b.dataset.tab==="settings")renderSettings();if(b.dataset.tab==="calculator")renderCalculator()}));
 document.getElementById("copyBtcAddress").addEventListener("click",async()=>{const address=document.getElementById("btcDonationAddress").textContent.trim();const status=document.getElementById("btcCopyStatus");try{await navigator.clipboard.writeText(address);status.textContent="Address copied.";}catch{status.textContent="Copy unavailable. Select and copy the address above.";}});
 document.getElementById("calcTarget").addEventListener("input",renderCalculator);
 document.getElementById("prevBtn").onclick=()=>move(-1);document.getElementById("nextBtn").onclick=()=>move(1);document.getElementById("completeBtn").onclick=completeWorkout;
