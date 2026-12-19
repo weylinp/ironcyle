@@ -1,4 +1,4 @@
-const CACHE_NAME = "ironcyle-2026-12-19-v30";
+const CACHE_NAME = "ironcyle-2026-12-19-v31";
 const APP_FILES = ["./", "./index.html", "./manifest.webmanifest"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));
