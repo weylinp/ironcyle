@@ -68,7 +68,11 @@ function equipment(i){
 }
 function setEquipment(i,mode){
   const saved=state.equipmentByWorkout[key()];
-  if(typeof saved==="string")state.equipmentByWorkout[key()]={};
+  if(typeof saved==="string"){
+    const previous=saved;
+    state.equipmentByWorkout[key()]={};
+    for(let exerciseIndex=0;exerciseIndex<6;exerciseIndex++)state.equipmentByWorkout[key()][exerciseIndex]=previous;
+  }
   if(!state.equipmentByWorkout[key()]||typeof state.equipmentByWorkout[key()]!=="object")state.equipmentByWorkout[key()]={};
   state.equipmentByWorkout[key()][i]=mode;
   save();render();
