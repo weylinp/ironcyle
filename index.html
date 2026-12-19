@@ -24,7 +24,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}.field{d
 .mini-sleeve{height:6px;flex:1;min-width:10px;max-width:55px;background:linear-gradient(#dbe3eb,#64748b,#f1f5f9);border-radius:3px}
 .mini-shaft{height:5px;width:20%;min-width:34px;background:linear-gradient(#e2e8f0,#64748b,#f8fafc);border-radius:3px}
 .mini-stack{display:flex;align-items:center;gap:2px;flex-shrink:0}
-.mini-disc{width:10px;border:1px solid #e2e8f0;border-radius:3px 3px 2px 2px;box-shadow:inset 1px 0 2px #ffffff55,1px 1px 2px #0008}
+.mini-disc{display:inline-block;flex:0 0 12px;width:12px;min-width:12px;border:2px solid #f8fafc;border-radius:3px 3px 2px 2px;box-shadow:inset 1px 0 2px #ffffff88,1px 1px 3px #000b;position:relative;z-index:2}
 .mini-disc[data-weight="2.5"]{background:#64748b}.mini-disc[data-weight="5"]{background:#0e7490}.mini-disc[data-weight="10"]{background:#15803d}.mini-disc[data-weight="25"]{background:#b45309}.mini-disc[data-weight="35"]{background:#7e22ce}.mini-disc[data-weight="45"]{background:#b91c1c}
 .mini-load-caption{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px;color:var(--muted)}
 .set-mini-load{display:flex;align-items:center;gap:7px;margin-top:5px;padding:4px 6px;background:#151b22;border:1px solid var(--line);border-radius:8px;max-width:260px}.set-mini-barbell{display:flex;align-items:center;justify-content:center;gap:0;height:35px;flex:1;min-width:90px;overflow:hidden}.set-mini-barbell .mini-sleeve{height:4px;min-width:8px}.set-mini-barbell .mini-shaft{height:4px;min-width:22px}.set-mini-barbell .mini-stack{gap:1px}.set-mini-barbell .mini-disc{width:7px;border-width:1px;border-radius:2px}.set-mini-label{font-size:10px;color:var(--muted);white-space:nowrap}
@@ -61,8 +61,18 @@ let state=load();
 function load(){try{return {...DEFAULT,...JSON.parse(localStorage.getItem("ironcyle-state")||"{}")}}catch{return structuredClone(DEFAULT)}}
 function save(){localStorage.setItem("ironcyle-state",JSON.stringify(state))}
 function key(){return `${state.cycle}-${state.week}-${state.day}`}
-function equipment(i){const modes=state.equipmentByWorkout[key()]||{};return modes[i]||"barbell"}
-function setEquipment(i,mode){if(!state.equipmentByWorkout[key()])state.equipmentByWorkout[key()]={};state.equipmentByWorkout[key()][i]=mode;save();render()}
+function equipment(i){
+  const saved=state.equipmentByWorkout[key()];
+  if(typeof saved==="string")return saved;
+  return (saved&&saved[i])||"barbell";
+}
+function setEquipment(i,mode){
+  const saved=state.equipmentByWorkout[key()];
+  if(typeof saved==="string")state.equipmentByWorkout[key()]={};
+  if(!state.equipmentByWorkout[key()]||typeof state.equipmentByWorkout[key()]!=="object")state.equipmentByWorkout[key()]={};
+  state.equipmentByWorkout[key()][i]=mode;
+  save();render();
+}
 function dumbbellPerHand(total){return Math.max(2.5,Math.round((total*.4)/2.5)*2.5)}
 function reps(){return 7+state.week}
 function round2(n){return Math.round(n*100)/100}
@@ -151,7 +161,8 @@ function tickRestTimer(){
 }
 function allWorkingDone(){return EXERCISES.every((_,i)=>isChecked(i,2)&&isChecked(i,3))}
 function drawMiniBarbell(container,load){
-  const plates=load.chosen.flatMap(x=>Array(x.count).fill(x.plate));
+  const plates=(load.chosen||[]).flatMap(x=>Array(Number(x.count)||0).fill(Number(x.plate)));
+  if(!plates.length)return;
   for(const side of ["left","right"]){
     const stack=container.querySelector(`[data-mini-side="${side}"]`);
     const ordered=side==="left"?[...plates].reverse():plates;
@@ -178,7 +189,7 @@ function render(){
     const el=document.createElement("article");el.className="exercise";
     const graphic=mode==="dumbbells"?`<div class="db-visual"><div class="db-unit"><span class="db-head"></span><span class="db-handle"></span><span class="db-head"></span></div><div class="db-unit"><span class="db-head"></span><span class="db-handle"></span><span class="db-head"></span></div></div><div class="db-note">Dumbbell weight shown per hand</div>`:`<div class="mini-load"><div class="mini-barbell" aria-label="Barbell loaded to ${work.total} pounds"><div class="mini-sleeve"></div><div class="mini-stack" data-mini-side="left"></div><div class="mini-shaft"></div><div class="mini-stack" data-mini-side="right"></div><div class="mini-sleeve"></div></div><div class="mini-load-caption"><span>Plate setup · same on both sides</span><strong>${work.chosen.map(x=>`${x.count} × ${x.plate} lb`).join(" + ")||"Empty bar"}</strong></div></div>`;
     el.innerHTML=`<div class="exercise-head"><div><h3>${name}</h3><div class="small">${mode==="dumbbells"?"Working weight per hand":"Working target"} ${round2(sets[2].target)} lb</div></div><div style="text-align:right"><div class="weight">${work.total} lb${mode==="dumbbells"?" / hand":""}</div><div class="small">${mode==="dumbbells"?"each dumbbell":"bar + plates"}</div></div></div><div class="equipment-toggle" aria-label="Equipment for ${name}"><button type="button" class="${mode==="barbell"?"active":"secondary"}" data-equipment="barbell">Barbell</button><button type="button" class="${mode==="dumbbells"?"active":"secondary"}" data-equipment="dumbbells">Dumbbells</button></div>${graphic}`;
-    el.querySelectorAll("[data-equipment]").forEach(button=>button.addEventListener("click",()=>setEquipment(i,button.dataset.equipment)));
+    el.querySelectorAll("[data-equipment]").forEach(button=>button.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();setEquipment(i,button.dataset.equipment);}));
     if(mode==="barbell")drawMiniBarbell(el,work);
     sets.forEach((s,j)=>{
       const checked=isChecked(i,j);
