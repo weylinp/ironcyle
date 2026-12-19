@@ -69,7 +69,7 @@ label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}.field{d
 const EXERCISES=["Squat","Bench press","Bent-over row","Overhead press","Stiff-legged deadlift","Barbell curls","Calf raises"];
 const DEFAULT={weights:[135,135,70,70,135,68,90],plates:[2.5,5,10,25,35,45],week:1,day:1,cycle:1,history:[],checks:{},cyclePassed:false,pendingWeights:null,restTimer:null,equipmentByWorkout:{}};
 let state=load();
-function load(){try{const saved=JSON.parse(localStorage.getItem("ironcyle-state")||"{}");return {...DEFAULT,...saved,weights:[...DEFAULT.weights,...(saved.weights||[])].slice(0,EXERCISES.length)}}catch{return structuredClone(DEFAULT)}}
+function load(){try{const saved=JSON.parse(localStorage.getItem("ironcyle-state")||"{}");return {...DEFAULT,...saved,weights:[...(saved.weights||[]),...DEFAULT.weights].slice(0,EXERCISES.length)}}catch{return structuredClone(DEFAULT)}}
 function save(){localStorage.setItem("ironcyle-state",JSON.stringify(state))}
 function key(){return `${state.cycle}-${state.week}-${state.day}`}
 function equipment(i){
@@ -259,7 +259,7 @@ function completeWorkout(){
   let done=0;for(let i=0;i<EXERCISES.length;i++)for(let s=0;s<4;s++)if(isChecked(i,s))done++;
   saveWorkoutSnapshot();
   const record=state.history.find(x=>x.cycle===state.cycle&&x.week===state.week&&x.day===state.day);
-  if(state.week===5&&state.day===1&&!state.pendingWeights){
+  if(state.week===5&&state.day===1){
     state.pendingWeights=state.weights.map((w,i)=>isChecked(i,2)&&isChecked(i,3)?round2(w*1.1):w);state.cyclePassed=true;
     record.progression=EXERCISES.map((name,i)=>name+": "+(state.pendingWeights[i]>state.weights[i]?"passed — +10% next cycle":"not passed — weight stays the same")).join("; ");
   }
