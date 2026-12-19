@@ -61,7 +61,8 @@ const DEFAULT={weights:[135,135,70,70,135,68],plates:[2.5,5,10,25,35,45],week:1,
 let state=load();
 function load(){try{return {...DEFAULT,...JSON.parse(localStorage.getItem("ironcyle-state")||"{}")}}catch{return structuredClone(DEFAULT)}}
 function save(){localStorage.setItem("ironcyle-state",JSON.stringify(state))}
-function key(){return `${state.cycle}-${state.week}-${state.day}`}\nfunction equipment(){return state.equipmentByWorkout[key()]||"barbell"}\nfunction setEquipment(mode){state.equipmentByWorkout[key()]=mode;save();render()}\nfunction dumbbellPerHand(total){return Math.max(2.5,Math.round((total*.4)/2.5)*2.5)}
+function key(){return `${state.cycle}-${state.week}-${state.day}`}
+function equipment(){return state.equipmentByWorkout[key()]||"barbell"}\nfunction setEquipment(mode){state.equipmentByWorkout[key()]=mode;save();render()}\nfunction dumbbellPerHand(total){return Math.max(2.5,Math.round((total*.4)/2.5)*2.5)}
 function reps(){return 7+state.week}
 function round2(n){return Math.round(n*100)/100}
 function achievable(target){
