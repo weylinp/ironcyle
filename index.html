@@ -77,7 +77,7 @@ function setEquipment(i,mode){
   state.equipmentByWorkout[key()][i]=mode;
   save();render();
 }
-function dumbbellPerHand(total){return Math.max(2.5,Math.round((total*.4)/2.5)*2.5)}
+function dumbbellPerHand(total){return Math.max(5,Math.floor((total*.4)/5)*5)}
 function reps(){return 7+state.week}
 function round2(n){return Math.round(n*100)/100}
 function achievable(target){
