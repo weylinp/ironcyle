@@ -1,1 +1,275 @@
-<!-- IronCycle source deploy placeholder: full app assets will be added in subsequent commits. -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101318"><meta name="description" content="IronCycle strength training tracker">
+<link rel="manifest" href="manifest.webmanifest">
+<title>IronCycle — Strength Tracker</title>
+<style>
+:root{color-scheme:dark;--bg:#101318;--panel:#191f27;--panel2:#222a35;--line:#303a47;--text:#f3f5f7;--muted:#9aa6b5;--accent:#9fe870;--warn:#ffca70;--bad:#ff8b8b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#101318ee;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px max(18px,calc((100vw - 900px)/2));display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:850;letter-spacing:.04em;font-size:19px}.brand span{color:var(--accent)}button,select,input{font:inherit}button{border:0;border-radius:12px;padding:11px 15px;background:var(--accent);color:#14200d;font-weight:750;cursor:pointer}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+main{max-width:900px;margin:auto;padding:22px 16px 100px}.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:20px}.tab{white-space:nowrap;background:var(--panel);color:var(--muted);border:1px solid var(--line)}.tab.active{background:var(--accent);color:#14200d;border-color:var(--accent)}
+h1{font-size:27px;margin:4px 0 4px}h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px}.stat strong{display:block;font-size:23px;margin-top:4px}.card{margin:12px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.pill{border:1px solid var(--line);border-radius:99px;padding:4px 9px;font-size:12px;color:var(--muted)}
+select,input[type=number]{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px;min-width:0}
+.exercise{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0}.exercise-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.weight{font-size:25px;font-weight:850;color:var(--accent)}.setrow{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 0}.setrow:first-of-type{margin-top:10px}.setrow input{width:22px;height:22px;accent-color:var(--accent)}.plates{color:var(--muted);font-size:12px;text-align:right}.progress{height:8px;border-radius:20px;background:var(--panel2);overflow:hidden;margin:12px 0}.progress>div{height:100%;background:var(--accent);width:0}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}.field{display:flex;gap:10px;align-items:center}.field input{width:100%}.exercise-settings{display:grid;grid-template-columns:1fr 110px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.notice{border-left:3px solid var(--warn);padding:10px 12px;background:#30291d;border-radius:8px;color:#ffe1ae;font-size:13px;margin:12px 0}.success{border-left-color:var(--accent);background:#202c1d;color:#d9ffc6}
+.hidden{display:none!important}.history-item{padding:12px 0;border-bottom:1px solid var(--line)}.plate-side{display:flex;gap:5px;flex-wrap:wrap}.plate{background:#344657;border:1px solid #50677e;border-radius:6px;padding:5px 8px;font-size:12px}
+.calc-input{width:150px!important;font-size:20px!important;font-weight:800}.bar-visual{background:#151b22;border:1px solid var(--line);border-radius:16px;padding:18px 12px;margin:14px 0;overflow:hidden}.barbell{display:flex;align-items:center;justify-content:center;min-height:125px;gap:0}.sleeve{height:12px;background:linear-gradient(#cbd5e1,#64748b,#e2e8f0);min-width:35px;flex:1;max-width:150px;border-radius:5px;position:relative}.shaft{height:9px;background:linear-gradient(#e2e8f0,#64748b,#f8fafc);width:22%;min-width:55px;border-radius:5px}.disc-stack{display:flex;align-items:center;gap:3px;min-width:0}.disc{width:18px;border-radius:5px 5px 3px 3px;border:2px solid #d2d9e2;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px;font-weight:850;color:#fff;text-shadow:0 1px 2px #000;box-shadow:inset 2px 0 3px #ffffff35,2px 2px 3px #0008}.disc[data-weight="2.5"]{background:#64748b}.disc[data-weight="5"]{background:#0e7490}.disc[data-weight="10"]{background:#15803d}.disc[data-weight="25"]{background:#b45309}.disc[data-weight="35"]{background:#7e22ce}.disc[data-weight="45"]{background:#b91c1c}.plate-legend{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.legend-item{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px}.legend-dot{width:10px;height:10px;border-radius:3px}.side-caption{text-align:center;color:var(--muted);font-size:11px;margin-top:7px}.history-details{margin-top:9px;padding-top:8px;border-top:1px solid var(--line)}.history-exercise{padding:6px 0;border-bottom:1px solid #303a4766}.history-set{font-size:12px;color:var(--muted);padding:2px 0}
+.mini-load{margin:12px 0 8px;padding:10px 10px 8px;background:#151b22;border:1px solid var(--line);border-radius:12px}
+.mini-barbell{display:flex;align-items:center;justify-content:center;gap:0;height:66px;overflow:hidden}
+.mini-sleeve{height:6px;flex:1;min-width:10px;max-width:55px;background:linear-gradient(#dbe3eb,#64748b,#f1f5f9);border-radius:3px}
+.mini-shaft{height:5px;width:20%;min-width:34px;background:linear-gradient(#e2e8f0,#64748b,#f8fafc);border-radius:3px}
+.mini-stack{display:flex;align-items:center;gap:2px;flex-shrink:0}
+.mini-disc{width:10px;border:1px solid #e2e8f0;border-radius:3px 3px 2px 2px;box-shadow:inset 1px 0 2px #ffffff55,1px 1px 2px #0008}
+.mini-disc[data-weight="2.5"]{background:#64748b}.mini-disc[data-weight="5"]{background:#0e7490}.mini-disc[data-weight="10"]{background:#15803d}.mini-disc[data-weight="25"]{background:#b45309}.mini-disc[data-weight="35"]{background:#7e22ce}.mini-disc[data-weight="45"]{background:#b91c1c}
+.mini-load-caption{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11px;color:var(--muted)}
+.set-mini-load{display:flex;align-items:center;gap:7px;margin-top:5px;padding:4px 6px;background:#151b22;border:1px solid var(--line);border-radius:8px;max-width:260px}.set-mini-barbell{display:flex;align-items:center;justify-content:center;gap:0;height:35px;flex:1;min-width:90px;overflow:hidden}.set-mini-barbell .mini-sleeve{height:4px;min-width:8px}.set-mini-barbell .mini-shaft{height:4px;min-width:22px}.set-mini-barbell .mini-stack{gap:1px}.set-mini-barbell .mini-disc{width:7px;border-width:1px;border-radius:2px}.set-mini-label{font-size:10px;color:var(--muted);white-space:nowrap}
+.rest-timer{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#151b22;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.rest-timer.active{border-color:var(--accent)}.rest-timer strong{font-size:22px;font-variant-numeric:tabular-nums}.rest-timer .timer-actions{display:flex;gap:7px}.rest-timer button{padding:7px 10px;font-size:12px}.rest-timer .timer-status{font-size:11px;color:var(--muted)}
+{position:fixed;bottom:0;left:0;right:0;background:#101318ee;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:4}footer button{width:min(900px,100%)}
+@media(max-width:560px){.grid{grid-template-columns:repeat(3,1fr)}.stat{padding:11px}.stat strong{font-size:19px}.exercise-head{align-items:flex-start}.setrow{grid-template-columns:1fr auto}.plates{grid-column:1/-1;text-align:left}.weight{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="brand">IRON<span>CYCLE</span></div><span class="pill">45 lb bar · Local save</span></header>
+<main>
+<nav class="tabs" aria-label="Sections">
+<button class="tab active" data-tab="workout">Workout</button><button class="tab" data-tab="calculator">Plate calculator</button><button class="tab" data-tab="history">History</button><button class="tab" data-tab="settings">Settings</button>
+</nav>
+<section id="workout">
+<div class="row"><div><div class="small">CURRENT TRAINING CYCLE</div><h1 id="dayTitle">Week 1 · Heavy day</h1><div class="muted" id="daySubtitle">8 reps · 2 working sets</div></div><span class="pill" id="cyclePill">Cycle 1</span></div>
+<div class="grid" style="margin:18px 0"><div class="stat"><span class="small">WEEK</span><strong id="weekStat">1 / 5</strong></div><div class="stat"><span class="small">DAY</span><strong id="dayStat">1 / 3</strong></div><div class="stat"><span class="small">REPS</span><strong id="repStat">8</strong></div></div>
+<div class="row"><div class="small">WORKOUT COMPLETION</div><strong id="completionText">0 / 24 sets</strong></div><div class="progress"><div id="progressBar"></div></div>
+<div id="exerciseList"></div>
+<div class="notice" id="roundingNotice">Weights are rounded to the closest achievable bar load using your plate inventory. The displayed total is the actual loaded weight.</div>
+<div class="row" style="margin-top:18px"><button class="secondary" id="prevBtn">← Previous</button><button id="nextBtn">Next workout →</button></div>
+</section>
+<section id="calculator" class="hidden"><h1>Plate calculator</h1><p class="muted">Enter a target total weight. IronCycle includes the 45 lb bar and chooses the closest load using the fewest plates per side.</p><div class="card"><label for="calcTarget">Target total weight (lb)</label><input id="calcTarget" class="calc-input" type="number" min="45" step="0.5" value="135"><div class="row" style="margin-top:14px;align-items:flex-end"><div><div class="small">ACTUAL LOADED WEIGHT</div><div class="weight" id="calcActual">135 lb</div><div class="small" id="calcDifference">Exact match</div></div><div style="text-align:right"><div class="small">PLATES PER SIDE</div><strong id="calcPlateText">1 × 45 lb</strong></div></div><div class="bar-visual"><div class="small" style="text-align:center;margin-bottom:8px">BARBELL SIDE VIEW · MATCHING PLATES ON BOTH SIDES</div><div class="barbell"><div class="sleeve" id="leftSleeve"></div><div class="disc-stack" id="leftDiscs"></div><div class="shaft"></div><div class="disc-stack" id="rightDiscs"></div><div class="sleeve" id="rightSleeve"></div></div><div class="side-caption">Plate order shown from the bar collar outward</div><div class="plate-legend" id="plateLegend"></div></div><div class="small" id="calcExplanation">45 lb bar + plates</div></div></section>
+<section id="history" class="hidden"><h1>Workout history</h1><p class="muted">Completed workouts and cycle progression are saved on this device.</p><div id="historyList" class="card"></div></section>
+<section id="settings" class="hidden"><h1>Settings</h1><p class="muted">Edit starting heavy-day working weights and available plates.</p><div class="card"><h2>Starting working weights</h2><div id="weightSettings"></div><div class="small" style="margin-top:10px">These are cycle 1 heavy-day targets. Day 2 is 90% of heavy; day 3 is 90% of day 2.</div></div>
+<div class="card"><h2>Plate inventory (per side)</h2><div id="plateSettings" class="field" style="flex-wrap:wrap"></div><div class="small" style="margin-top:10px">The bar is fixed at 45 lb. Plates are assumed to be available in matching pairs.</div></div>
+<div class="card"><h2>Program rules</h2><div class="small">5 weeks · 3 days/week · 2 warmups + 2 working sets per exercise. Warmups are 25%, then 50% of the day's working target. Warmup reps match working reps. Week reps: 8, 9, 10, 11, 12. Passing week 5 heavy day (both working sets completed for every exercise) increases all six heavy-day baselines by 10% for the next cycle.</div></div><button id="saveSettings">Save settings</button> <button class="secondary" id="resetProgress">Reset workout progress</button><div id="settingsMessage" class="small" style="margin-top:10px"></div></section>
+</main>
+<footer id="footer"><button id="completeBtn">Complete workout and save</button></footer>
+<script>
+const EXERCISES=["Squat","Bench press","Bent-over row","Overhead press","Stiff-legged deadlift","Curls"];
+const DEFAULT={weights:[135,135,70,70,135,68],plates:[2.5,5,10,25,35,45],week:1,day:1,cycle:1,history:[],checks:{},cyclePassed:false,pendingWeights:null,restTimer:null};
+let state=load();
+function load(){try{return {...DEFAULT,...JSON.parse(localStorage.getItem("ironcyle-state")||"{}")}}catch{return structuredClone(DEFAULT)}}
+function save(){localStorage.setItem("ironcyle-state",JSON.stringify(state))}
+function key(){return `${state.cycle}-${state.week}-${state.day}`}
+function reps(){return 7+state.week}
+function round2(n){return Math.round(n*100)/100}
+function achievable(target){
+  // Closest achievable total; ties use the fewest plates per side,
+  // then the most efficient (larger-first) plate combination.
+  const available=[...new Set(state.plates)].filter(p=>p>0).sort((a,b)=>b-a);
+  const safeTarget=Math.max(45,Number(target)||45), unit=2.5;
+  const targetUnits=(safeTarget-45)/2/unit;
+  const maxUnits=Math.max(0,Math.ceil(targetUnits)+18);
+  const dp=Array(maxUnits+1).fill(null); dp[0]={chosen:[]};
+  const prefer=(a,b)=>{for(let i=0;i<Math.min(a.length,b.length);i++){if(a[i]!==b[i])return a[i]>b[i]}return a.length>b.length};
+  for(let u=0;u<=maxUnits;u++){
+    if(!dp[u])continue;
+    for(const plate of available){
+      const pu=Math.round(plate/unit),nu=u+pu;if(nu>maxUnits)continue;
+      const chosen=[...dp[u].chosen,plate].sort((a,b)=>b-a),current=dp[nu];
+      if(!current||chosen.length<current.chosen.length||(chosen.length===current.chosen.length&&prefer(chosen,current.chosen)))dp[nu]={chosen};
+    }
+  }
+  let best={total:45,diff:Math.abs(45-safeTarget),chosen:[],plateCount:0};
+  for(let u=0;u<=maxUnits;u++){
+    if(!dp[u])continue;
+    const total=45+u*unit*2,diff=Math.abs(total-safeTarget),chosen=dp[u].chosen,plateCount=chosen.length;
+    if(diff<best.diff-1e-8||(Math.abs(diff-best.diff)<1e-8&&(plateCount<best.plateCount||(plateCount===best.plateCount&&prefer(chosen,best.chosen))))){
+      const counts={};chosen.forEach(p=>counts[p]=(counts[p]||0)+1);
+      best={total,diff,chosen:Object.entries(counts).map(([plate,count])=>({plate:Number(plate),count})).sort((a,b)=>b.plate-a.plate),plateCount};
+    }
+  }
+  return best;
+}
+function targetFor(i){
+  const heavy=state.weights[i];
+  return heavy*Math.pow(.9,state.day-1);
+}
+function loadInfo(target){
+  const result=achievable(target);
+  return {...result,perSide:result.chosen.map(x=>`${x.count} × ${x.plate}`).join(" + ")||"No plates",target};
+}
+function setsFor(i){
+  const work=loadInfo(targetFor(i));
+  return [
+    {name:"Warmup 1 · 25%",target:work.target*.25,actual:loadInfo(work.target*.25),kind:"warmup"},
+    {name:"Warmup 2 · 50%",target:work.target*.5,actual:loadInfo(work.target*.5),kind:"warmup"},
+    {name:"Working set 1",target:work.target,actual:work,kind:"working"},
+    {name:"Working set 2",target:work.target,actual:work,kind:"working"}
+  ];
+}
+function checkId(i,s){return `${key()}-${i}-${s}`}
+function isChecked(i,s){return !!state.checks[checkId(i,s)]}
+function startRestTimer(i,j){
+  const duration=j<2?30:90;
+  state.restTimer={exerciseIndex:i,setIndex:j,duration,remaining:duration,endAt:Date.now()+duration*1000,paused:false,finished:false};
+  if(restInterval)clearInterval(restInterval);restInterval=setInterval(tickRestTimer,250);
+  save();
+}
+function stopRestTimer(){state.restTimer=null;if(restInterval){clearInterval(restInterval);restInterval=null;}save()}
+function restRemaining(){
+  const t=state.restTimer;if(!t)return 0;
+  return t.paused?t.remaining:Math.max(0,Math.ceil((t.endAt-Date.now())/1000));
+}
+function formatTime(seconds){return `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,"0")}`}
+function updateRestTimerDisplay(){
+  const t=state.restTimer;if(!t)return;
+  const panel=document.querySelector(`[data-rest-timer="${t.exerciseIndex}"]`);if(!panel)return;
+  const remaining=restRemaining();
+  panel.querySelector("[data-rest-time]").textContent=formatTime(remaining);
+  panel.querySelector("[data-rest-status]").textContent=t.finished?"Rest complete — ready for the next set":t.paused?"Timer paused":`Rest after ${t.setIndex<2?"warmup":"working set"}`;
+  panel.classList.toggle("active",!t.finished);
+}
+let restInterval=null;
+function tickRestTimer(){
+  const t=state.restTimer;if(!t||t.paused||t.finished){updateRestTimerDisplay();return;}
+  if(Date.now()>=t.endAt){t.remaining=0;t.finished=true;save();if(restInterval){clearInterval(restInterval);restInterval=null;}if(navigator.vibrate)navigator.vibrate([180,80,180]);}
+  updateRestTimerDisplay();
+}
+function allWorkingDone(){return EXERCISES.every((_,i)=>isChecked(i,2)&&isChecked(i,3))}
+function drawMiniBarbell(container,load){
+  const plates=load.chosen.flatMap(x=>Array(x.count).fill(x.plate));
+  for(const side of ["left","right"]){
+    const stack=container.querySelector(`[data-mini-side="${side}"]`);
+    const ordered=side==="left"?[...plates].reverse():plates;
+    ordered.forEach(weight=>{
+      const disc=document.createElement("span");disc.className="mini-disc";disc.dataset.weight=String(weight);
+      disc.style.height=`${Math.max(22,Math.min(48,17+Math.sqrt(weight)*4.5))}px`;
+      disc.title=`${weight} lb plate`;disc.setAttribute("aria-label",`${weight} pound plate`);stack.appendChild(disc);
+    });
+  }
+}
+function render(){
+  document.getElementById("dayTitle").textContent=`Week ${state.week} · ${["Heavy","Medium","Light"][state.day-1]} day`;
+  document.getElementById("daySubtitle").textContent=`${reps()} reps · 2 working sets · 2 warmup sets`;
+  document.getElementById("weekStat").textContent=`${state.week} / 5`;
+  document.getElementById("dayStat").textContent=`${state.day} / 3`;
+  document.getElementById("repStat").textContent=reps();
+  document.getElementById("cyclePill").textContent=`Cycle ${state.cycle}`;
+  let done=0,total=24;for(let i=0;i<6;i++)for(let s=0;s<4;s++)if(isChecked(i,s))done++;
+  document.getElementById("completionText").textContent=`${done} / ${total} sets`;
+  document.getElementById("progressBar").style.width=(done/total*100)+"%";
+  const list=document.getElementById("exerciseList");list.innerHTML="";
+  EXERCISES.forEach((name,i)=>{
+    const sets=setsFor(i),work=sets[2].actual;
+    const el=document.createElement("article");el.className="exercise";
+    el.innerHTML=`<div class="exercise-head"><div><h3>${name}</h3><div class="small">Working target ${round2(sets[2].target)} lb · actual load</div></div><div style="text-align:right"><div class="weight">${work.total} lb</div><div class="small">bar + plates</div></div></div><div class="mini-load"><div class="mini-barbell" aria-label="Barbell loaded to ${work.total} pounds"><div class="mini-sleeve"></div><div class="mini-stack" data-mini-side="left"></div><div class="mini-shaft"></div><div class="mini-stack" data-mini-side="right"></div><div class="mini-sleeve"></div></div><div class="mini-load-caption"><span>Plate setup · same on both sides</span><strong>${work.chosen.map(x=>`${x.count} × ${x.plate} lb`).join(" + ")||"Empty bar"}</strong></div></div>`;
+    drawMiniBarbell(el,work);
+    sets.forEach((s,j)=>{
+      const checked=isChecked(i,j);
+      const row=document.createElement("label");row.className="setrow";row.style.margin=0;
+      const plateText=s.actual.chosen.map(x=>`${x.count} × ${x.plate} lb`).join(" + ")||"Bar only";
+      row.innerHTML=`<span><strong>${s.name}</strong><div class="small">${reps()} reps · target ${round2(s.target)} lb</div><div class="set-mini-load"><div class="set-mini-barbell" aria-label="Barbell loaded to ${s.actual.total} pounds"><div class="mini-sleeve"></div><div class="mini-stack" data-mini-side="left"></div><div class="mini-shaft"></div><div class="mini-stack" data-mini-side="right"></div><div class="mini-sleeve"></div></div><span class="set-mini-label">${s.actual.total} lb</span></div></span><span class="plates">${plateText}<br><b>${s.actual.total} lb total</b></span><input type="checkbox" ${checked?"checked":""} aria-label="Complete ${name} ${s.name}">`;
+      drawMiniBarbell(row,s.actual);
+      row.querySelector("input").addEventListener("change",e=>{
+        state.checks[checkId(i,j)]=e.target.checked;
+        if(e.target.checked)startRestTimer(i,j);
+        else if(state.restTimer&&state.restTimer.exerciseIndex===i&&state.restTimer.setIndex===j)stopRestTimer();
+        saveWorkoutSnapshot();save();render();
+      });
+      el.appendChild(row);
+    });
+    const timer=state.restTimer&&state.restTimer.exerciseIndex===i?state.restTimer:null;
+    const timerBox=document.createElement("div");timerBox.className="rest-timer"+(timer&&!timer.finished&&!timer.paused?" active":"");timerBox.dataset.restTimer=String(i);
+    if(timer){
+      const remaining=restRemaining();
+      timerBox.innerHTML=`<div><div class="small">REST TIMER · ${timer.setIndex<2?"WARMUP":"WORKING SET"}</div><strong data-rest-time>${formatTime(remaining)}</strong><div class="timer-status" data-rest-status>${timer.finished?"Rest complete — ready for the next set":timer.paused?"Timer paused":"Rest after set"}</div></div><div class="timer-actions"><button class="secondary" data-rest-action="toggle">${timer.finished?"Restart":timer.paused?"Resume":"Pause"}</button><button class="secondary" data-rest-action="skip">Skip</button></div>`;
+      timerBox.querySelector('[data-rest-action="toggle"]').addEventListener("click",()=>{
+        if(timer.finished){timer.remaining=timer.duration;timer.endAt=Date.now()+timer.duration*1000;timer.finished=false;timer.paused=false;}
+        else if(timer.paused){timer.endAt=Date.now()+timer.remaining*1000;timer.paused=false;}
+        else{timer.remaining=restRemaining();timer.paused=true;}
+        save();if(!timer.finished&&!timer.paused){if(restInterval)clearInterval(restInterval);restInterval=setInterval(tickRestTimer,250);}else if(restInterval){clearInterval(restInterval);restInterval=null;}render();
+      });
+      timerBox.querySelector('[data-rest-action="skip"]').addEventListener("click",()=>{stopRestTimer();render()});
+    }else{
+      timerBox.innerHTML='<div><div class="small">REST TIMER</div><div class="timer-status">Starts automatically when you check off a set</div></div>';
+    }
+    el.appendChild(timerBox);
+    list.appendChild(el);
+  });
+  const notes=[];
+  EXERCISES.forEach((n,i)=>{const t=targetFor(i);const a=loadInfo(t);if(Math.abs(a.total-t)>.001)notes.push(`${n}: target ${round2(t)} lb rounds to ${a.total} lb`);});
+  document.getElementById("roundingNotice").textContent=notes.length?"Plate rounding: "+notes.join("; ")+". Actual achievable loads are shown above.":"All working targets are achievable with the selected plates.";
+  document.getElementById("prevBtn").disabled=state.week===1&&state.day===1;
+  document.getElementById("nextBtn").disabled=false;
+  document.getElementById("nextBtn").textContent=(state.week===5&&state.day===3)?"Start next cycle →":"Next workout →";
+  document.getElementById("completeBtn").textContent=done===24?"Save completed workout":"Save workout progress";
+  renderHistory();
+}
+function workoutSnapshot(){
+  return EXERCISES.map((name,i)=>({exercise:name,sets:setsFor(i).map((s,j)=>({set:s.name,weight:s.actual.total,target:round2(s.target),reps:reps(),completed:isChecked(i,j)}))}));
+}
+function saveWorkoutSnapshot(){
+  const record={cycle:state.cycle,week:state.week,day:state.day,reps:reps(),date:new Date().toISOString(),updatedAt:new Date().toISOString(),completedSets:EXERCISES.reduce((n,_,i)=>n+[0,1,2,3].filter(j=>isChecked(i,j)).length,0),totalSets:24,allWorkingDone:allWorkingDone(),exercises:workoutSnapshot()};
+  const existing=state.history.findIndex(x=>x.cycle===record.cycle&&x.week===record.week&&x.day===record.day);
+  if(existing>=0)state.history[existing]={...state.history[existing],...record};else state.history.unshift(record);
+}
+function completeWorkout(){
+  let done=0;for(let i=0;i<6;i++)for(let s=0;s<4;s++)if(isChecked(i,s))done++;
+  saveWorkoutSnapshot();
+  const record=state.history.find(x=>x.cycle===state.cycle&&x.week===state.week&&x.day===state.day);
+  if(state.week===5&&state.day===1&&allWorkingDone()&&!state.cyclePassed){
+    state.pendingWeights=state.weights.map(w=>round2(w*1.1));state.cyclePassed=true;
+    record.progression="Passed week 5 heavy day: next cycle baselines will increase 10%.";
+  }
+  save();render();alert(done===24?"Workout saved. All sets are checked.":"Workout progress saved. Check off each set as you complete it.");
+}
+function move(dir){
+  let n=(state.week-1)*3+(state.day-1)+dir;
+  if(n<0)return;
+  if(n>=15){
+    if(state.week===5&&state.day===3&&dir>0){
+      state.cycle+=1;state.week=1;state.day=1;
+      if(state.pendingWeights){state.weights=state.pendingWeights;state.pendingWeights=null;state.cyclePassed=false;}
+      save();render();return;
+    }
+    return;
+  }
+  state.week=Math.floor(n/3)+1;state.day=n%3+1;save();render();
+}
+function renderHistory(){
+  const box=document.getElementById("historyList");
+  if(!state.history.length){box.innerHTML='<p class="muted">No saved workouts yet. Check off sets during a workout to automatically track them here.</p>';return}
+  box.innerHTML=state.history.map(r=>`<details class="history-item"><summary><div class="row"><strong>Cycle ${r.cycle} · Week ${r.week} · ${["Heavy","Medium","Light"][r.day-1]}</strong><span class="pill">${r.completedSets||0}/24 sets</span></div><div class="small">${new Date(r.updatedAt||r.date).toLocaleString()} · ${r.reps} reps per set</div></summary><div class="history-details">${(r.exercises||[]).map(ex=>`<div class="history-exercise"><strong>${ex.exercise}</strong>${ex.sets.map(st=>`<div class="history-set">${st.completed?'✓':'○'} ${st.set}: ${st.weight} lb × ${st.reps} reps${st.target!==st.weight?` (target ${st.target} lb)`:''}</div>`).join('')}</div>`).join('')||'<div class="small">Detailed set data will appear as sets are checked off.</div>'}${r.progression?`<div class="small" style="color:var(--accent);margin-top:8px">${r.progression}</div>`:""}</div></details>`).join("");
+}
+function renderCalculator(){
+  const input=document.getElementById('calcTarget');if(!input)return;
+  const target=Math.max(45,Number(input.value)||45),result=achievable(target);
+  document.getElementById('calcActual').textContent=`${result.total} lb`;
+  document.getElementById('calcDifference').textContent=result.diff<.001?'Exact match':`${result.total>target?'+':'−'}${round2(Math.abs(result.total-target))} lb from target`;
+  document.getElementById('calcPlateText').textContent=result.chosen.map(x=>`${x.count} × ${x.plate} lb`).join(' + ')||'Bar only';
+  document.getElementById('calcExplanation').textContent=`45 lb bar + ${result.chosen.reduce((n,x)=>n+x.count*x.plate*2,0)} lb of plates · ${result.plateCount} plate${result.plateCount===1?'':'s'} per side`;
+  const discs=result.chosen.flatMap(x=>Array(x.count).fill(x.plate));
+  const draw=(id,arr)=>{const el=document.getElementById(id);el.innerHTML='';arr.forEach(w=>{const d=document.createElement('div');d.className='disc';d.dataset.weight=String(w);d.style.height=`${Math.max(42,Math.min(92,34+Math.sqrt(w)*8))}px`;d.title=`${w} lb plate`;d.textContent=w;el.appendChild(d)})};
+  draw('leftDiscs',[...discs].reverse());draw('rightDiscs',discs);
+  const colors={'2.5':'#64748b','5':'#0e7490','10':'#15803d','25':'#b45309','35':'#7e22ce','45':'#b91c1c'};
+  document.getElementById('plateLegend').innerHTML=[...new Set(discs)].map(w=>`<span class="legend-item"><i class="legend-dot" style="background:${colors[w]}"></i>${w} lb</span>`).join('')||'<span class="small">No plates required — empty bar</span>';
+}
+
+function renderSettings(){
+  const w=document.getElementById("weightSettings");w.innerHTML="";
+  EXERCISES.forEach((n,i)=>{const d=document.createElement("div");d.className="exercise-settings";d.innerHTML=`<span>${n}</span><input type="number" min="45" step="0.5" value="${state.weights[i]}" data-index="${i}">`;w.appendChild(d)});
+  const p=document.getElementById("plateSettings");p.innerHTML="";
+  [2.5,5,10,25,35,45].forEach(v=>{const l=document.createElement("label");l.style.cssText="display:flex;align-items:center;gap:5px;margin:0;color:var(--text)";l.innerHTML=`<input type="checkbox" value="${v}" ${state.plates.includes(v)?"checked":""}> ${v} lb`;p.appendChild(l)});
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["workout","calculator","history","settings"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==b.dataset.tab));document.getElementById("footer").classList.toggle("hidden",b.dataset.tab!=="workout");if(b.dataset.tab==="settings")renderSettings();if(b.dataset.tab==="calculator")renderCalculator()}));
+document.getElementById("calcTarget").addEventListener("input",renderCalculator);
+document.getElementById("prevBtn").onclick=()=>move(-1);document.getElementById("nextBtn").onclick=()=>move(1);document.getElementById("completeBtn").onclick=completeWorkout;
+document.getElementById("saveSettings").onclick=()=>{const inputs=[...document.querySelectorAll("#weightSettings input")];const values=inputs.map(x=>Number(x.value));if(values.some(x=>!Number.isFinite(x)||x<45)){document.getElementById("settingsMessage").textContent="Enter valid weights of at least 45 lb.";return}state.weights=values;state.plates=[...document.querySelectorAll("#plateSettings input:checked")].map(x=>Number(x.value));if(!state.plates.length){document.getElementById("settingsMessage").textContent="Select at least one plate size.";return}save();render();document.getElementById("settingsMessage").textContent="Settings saved."};
+document.getElementById("resetProgress").onclick=()=>{if(confirm("Reset cycle, workout position, history, and completed sets? Your settings will be kept.")){state.week=1;state.day=1;state.cycle=1;state.history=[];state.checks={};state.cyclePassed=false;state.pendingWeights=null;state.restTimer=null;save();render();document.getElementById("settingsMessage").textContent="Progress reset."}};
+render();
+if(state.restTimer&&!state.restTimer.paused&&!state.restTimer.finished){restInterval=setInterval(tickRestTimer,250);} else if(state.restTimer){updateRestTimerDisplay();}
+
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+<div style="text-align:center;font-size:11px;opacity:.55;padding:8px">IronCycle build 2026.11.29-7</div></body></html>
