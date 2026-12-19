@@ -405,6 +405,7 @@ function saveOverviewStrengthInputs(){const bw=Number(document.getElementById("o
 ["overviewBodyWeight","manualSquat1rm","manualBench1rm"].forEach(id=>document.getElementById(id).addEventListener("change",saveOverviewStrengthInputs));
 document.getElementById("saveSettings").onclick=()=>{const inputs=[...document.querySelectorAll("#weightSettings input")];const values=inputs.map(x=>Number(x.value));if(values.some(x=>!Number.isFinite(x)||x<45)){document.getElementById("settingsMessage").textContent="Enter valid weights of at least 45 lb.";return}state.weights=values;state.plates=[...document.querySelectorAll("#plateSettings input:checked")].map(x=>Number(x.value));if(!state.plates.length){document.getElementById("settingsMessage").textContent="Select at least one plate size.";return}save();render();document.getElementById("settingsMessage").textContent="Settings saved."};
 document.getElementById("resetProgress").onclick=()=>{if(confirm("Reset cycle, workout position, history, and completed sets? Your settings will be kept.")){state.week=1;state.day=1;state.cycle=1;state.history=[];state.checks={};state.cyclePassed=false;state.pendingWeights=null;state.restTimer=null;save();render();document.getElementById("settingsMessage").textContent="Progress reset."}};
+document.getElementById("footer").classList.remove("hidden");
 render();
 if(state.restTimer&&!state.restTimer.paused&&!state.restTimer.finished){restInterval=setInterval(tickRestTimer,250);} else if(state.restTimer){updateRestTimerDisplay();}
 
